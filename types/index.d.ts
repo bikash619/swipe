@@ -1,30 +1,33 @@
 import { StaticImageData } from 'next/image';
 import { SetStateAction } from 'react';
 
-type TracksData = {
-  name: string;
-  artist: string;
-  img: string;
-};
-
 export type CardData = {
-  id: number;
-  name: string;
+  id: number | string;
+  title: string;
   src: StaticImageData;
-  age: number;
-  bio: string;
-  genre: string[];
-  tracks: TracksData[];
+  price: number;
+  time: string;
+  guests: number;
+  location: string;
+  startsIn: string;
+  badge?: {
+    icon: string;
+    text: string;
+  };
 };
 
 export type CardProps = {
   data: CardData;
   active: boolean;
-  removeCard: (id: number, action: 'right' | 'left') => void;
+  index: number;
+  totalCards: number;
+  removeCard: (id: number | string, action: 'right' | 'left') => void;
+  isActiveCardDragging?: boolean;
+  onDragStateChange?: (isDragging: boolean) => void;
 };
 
 export type SwipeButtonProps = {
   exit: (value: SetStateAction<number>) => void;
-  removeCard: (id: number, action: 'right' | 'left') => void;
-  id: number;
+  removeCard: (id: number | string, action: 'right' | 'left') => void;
+  id: number | string;
 };
